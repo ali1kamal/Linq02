@@ -110,12 +110,22 @@ namespace ConsoleApp1
             #endregion
 
             #region Q12
-            var result = ProductList.Select(p => p.Category).Distinct();
+            //var result = ProductList.Select(p => p.Category).Distinct();
+
+            //foreach (var item in result)
+            //    Console.WriteLine(item);
+
+
+            #endregion
+
+            #region Q13
+            int[] setA = { 1, 3, 5, 7, 9, 11, 13 };
+            int[] setB = { 3, 6, 9, 12, 15, 13 };
+
+            var result = setA.Except(setB);
 
             foreach (var item in result)
                 Console.WriteLine(item);
-
-
             #endregion
         }
     }
