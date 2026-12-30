@@ -21,10 +21,16 @@ namespace ConsoleApp1
             #endregion
 
             #region Q3
-            var result = ProductList.OrderBy(p => p.UnitPrice).TakeWhile(p => p.UnitPrice < 25);
+            //var result = ProductList.OrderBy(p => p.UnitPrice).TakeWhile(p => p.UnitPrice < 25);
 
-            foreach (var item in result)
-                Console.WriteLine(item);
+            //foreach (var item in result)
+            //    Console.WriteLine(item);
+            #endregion
+
+            #region Q4
+            bool result = ProductList.Where(p => p.ProductName == "Seafood").All(p => p.UnitsInStock > 0);
+
+            Console.WriteLine(result);
             #endregion
         }
     }
