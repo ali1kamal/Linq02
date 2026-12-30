@@ -141,9 +141,15 @@ namespace ConsoleApp1
             #endregion
 
             #region Q15
-            Dictionary<int, Product> productsDictionary = ProductList.ToDictionary(p => p.ProductID);
+            //Dictionary<int, Product> productsDictionary = ProductList.ToDictionary(p => p.ProductID);
 
-            var result = productsDictionary[18];
+            //var result = productsDictionary[18];
+
+            //Console.WriteLine(result);
+            #endregion
+
+            #region Q16
+            var result = ProductList.First(p => p.UnitPrice > 50);
 
             Console.WriteLine(result);
             #endregion
