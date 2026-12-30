@@ -161,7 +161,14 @@ namespace ConsoleApp1
             #endregion
 
             #region Q18
-            var result = Enumerable.Range(1, 10).Select(n => 7 * n);
+            //var result = Enumerable.Range(1, 10).Select(n => 7 * n);
+
+            //foreach (var item in result)
+            //    Console.WriteLine(item);
+            #endregion
+
+            #region Q19
+            var result = Enumerable.Range(1, 30).Where(n => n % 2 == 0);
 
             foreach (var item in result)
                 Console.WriteLine(item);
