@@ -1,10 +1,17 @@
-﻿namespace ConsoleApp1
+﻿using LINQ.DataSources;
+using static LINQ.DataSources.Source;
+namespace ConsoleApp1
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            #region Q1
+            var result = ProductList.OrderByDescending(p => p.UnitPrice).Take(3);
+
+            foreach (var item in result)
+                Console.WriteLine($"{item}"); 
+            #endregion
         }
     }
 }
