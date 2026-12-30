@@ -1,4 +1,5 @@
 ﻿using LINQ.DataSources;
+using linq02.Model;
 using static LINQ.DataSources.Source;
 namespace ConsoleApp1
 {
@@ -129,14 +130,22 @@ namespace ConsoleApp1
             #endregion
 
             #region Q14
-            string[] list1 = { "Germany", "France", "UK", "Spain" };
+            //string[] list1 = { "Germany", "France", "UK", "Spain" };
 
-            string[] list2 = { "france", "SPAIN", "Italy" };
+            //string[] list2 = { "france", "SPAIN", "Italy" };
 
-            var result = list1.Except(list2, StringComparer.OrdinalIgnoreCase);
+            //var result = list1.Except(list2, StringComparer.OrdinalIgnoreCase);
 
-            foreach (var country in result)
-                Console.WriteLine(country);
+            //foreach (var country in result)
+            //    Console.WriteLine(country);
+            #endregion
+
+            #region Q15
+            Dictionary<int, Product> productsDictionary = ProductList.ToDictionary(p => p.ProductID);
+
+            var result = productsDictionary[18];
+
+            Console.WriteLine(result);
             #endregion
         }
     }
