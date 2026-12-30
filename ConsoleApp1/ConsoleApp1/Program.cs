@@ -94,12 +94,19 @@ namespace ConsoleApp1
             #endregion
 
             #region Q10
-            var cheapest = ProductList.Min(p => p.UnitPrice);
+            //var cheapest = ProductList.Min(p => p.UnitPrice);
 
-            var expensive = ProductList.Max(p => p.UnitPrice);
+            //var expensive = ProductList.Max(p => p.UnitPrice);
 
-            Console.WriteLine($"Cheapest: {cheapest}");
-            Console.WriteLine($"Most Expensive: {expensive}");
+            //Console.WriteLine($"Cheapest: {cheapest}");
+            //Console.WriteLine($"Most Expensive: {expensive}");
+            #endregion
+
+            #region Q11
+            //انا بدلت العاشر مع الحداشر يا هندسه معلش
+            var result = ProductList.Sum(p => p.UnitsInStock);
+
+            Console.WriteLine(result);
             #endregion
         }
     }
