@@ -28,7 +28,15 @@ namespace ConsoleApp1
             #endregion
 
             #region Q4
-            bool result = ProductList.Where(p => p.ProductName == "Seafood").All(p => p.UnitsInStock > 0);
+            //bool result = ProductList.Where(p => p.ProductName == "Seafood").All(p => p.UnitsInStock > 0);
+
+            //Console.WriteLine(result);
+            #endregion
+
+            #region Q5
+            int[] ids = { 3, 9, 13, 18 };
+
+            bool result = ids.Contains(9);
 
             Console.WriteLine(result);
             #endregion
