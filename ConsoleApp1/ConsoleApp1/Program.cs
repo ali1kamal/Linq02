@@ -149,7 +149,13 @@ namespace ConsoleApp1
             #endregion
 
             #region Q16
-            var result = ProductList.First(p => p.UnitPrice > 50);
+            //var result = ProductList.First(p => p.UnitPrice > 50);
+
+            //Console.WriteLine(result);
+            #endregion
+
+            #region Q17
+            var result = ProductList.FirstOrDefault(p => p.UnitPrice > 500);
 
             Console.WriteLine(result);
             #endregion
