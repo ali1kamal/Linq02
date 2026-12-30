@@ -28,7 +28,7 @@ namespace ConsoleApp1
             #endregion
 
             #region Q4
-            //bool result = ProductList.Where(p => p.ProductName == "Seafood").All(p => p.UnitsInStock > 0);
+            //bool result = ProductList.Where(p => p.Category == "Seafood").All(p => p.UnitsInStock > 0);
 
             //Console.WriteLine(result);
             #endregion
@@ -42,7 +42,7 @@ namespace ConsoleApp1
             #endregion
 
             #region Q6
-            //var result = ProductList.GroupBy(p => p.ProductName);
+            //var result = ProductList.GroupBy(p => p.Category);
 
             //foreach (var item in result)
             //{
@@ -104,9 +104,18 @@ namespace ConsoleApp1
 
             #region Q11
             //انا بدلت العاشر مع الحداشر يا هندسه معلش
-            var result = ProductList.Sum(p => p.UnitsInStock);
+            //var result = ProductList.Sum(p => p.UnitsInStock);
 
-            Console.WriteLine(result);
+            //Console.WriteLine(result);
+            #endregion
+
+            #region Q12
+            var result = ProductList.Select(p => p.Category).Distinct();
+
+            foreach (var item in result)
+                Console.WriteLine(item);
+
+
             #endregion
         }
     }
