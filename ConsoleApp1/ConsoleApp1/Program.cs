@@ -42,12 +42,28 @@ namespace ConsoleApp1
             #endregion
 
             #region Q6
-            var result = ProductList.GroupBy(p => p.ProductName);
+            //var result = ProductList.GroupBy(p => p.ProductName);
 
-            foreach (var item in result)
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item.Key);
+            //    Console.WriteLine(item.Count());
+            //}
+            #endregion
+
+            #region Q7
+            var result = ProductList.GroupBy(p => p.ProductName).Select(g => new
+                                                                {
+                                                                    Category = g.Key,
+                                                                    ProductNames = g.Select(p => p.ProductName)
+                                                                });
+
+            foreach (var group in result)
             {
-                Console.WriteLine(item.Key);
-                Console.WriteLine(item.Count());
+                Console.WriteLine(group.Category);
+
+                foreach (var name in group.ProductNames)
+                    Console.WriteLine(name);
             }
             #endregion
         }
