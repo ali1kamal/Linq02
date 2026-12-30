@@ -14,7 +14,14 @@ namespace ConsoleApp1
             #endregion
 
             #region Q2
-            var result = Source.ProductList.Skip(5).Take(5);
+            //var result = ProductList.Skip(5).Take(5);
+
+            //foreach (var item in result)
+            //    Console.WriteLine(item);
+            #endregion
+
+            #region Q3
+            var result = ProductList.OrderBy(p => p.UnitPrice).TakeWhile(p => p.UnitPrice < 25);
 
             foreach (var item in result)
                 Console.WriteLine(item);
