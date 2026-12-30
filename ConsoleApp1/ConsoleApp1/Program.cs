@@ -34,11 +34,21 @@ namespace ConsoleApp1
             #endregion
 
             #region Q5
-            int[] ids = { 3, 9, 13, 18 };
+            //int[] ids = { 3, 9, 13, 18 };
 
-            bool result = ids.Contains(9);
+            //bool result = ids.Contains(9);
 
-            Console.WriteLine(result);
+            //Console.WriteLine(result);
+            #endregion
+
+            #region Q6
+            var result = ProductList.GroupBy(p => p.ProductName);
+
+            foreach (var item in result)
+            {
+                Console.WriteLine(item.Key);
+                Console.WriteLine(item.Count());
+            }
             #endregion
         }
     }
