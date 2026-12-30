@@ -68,10 +68,29 @@ namespace ConsoleApp1
             #endregion
 
             #region Q8
-            var result = ProductList.GroupBy(p => p.ProductName).Where(g => g.Count() > 3).Select(g => g.Key);
+            //var result = ProductList.GroupBy(p => p.ProductName).Where(g => g.Count() > 3).Select(g => g.Key);
+
+            //foreach (var item in result)
+            //    Console.WriteLine(item);
+            #endregion
+
+            #region Q9
+            var result =
+                    from c in CustomerList
+                    group c by c.Country into g
+                    select new
+                    {
+                        Country = g.Key,
+                        Count = g.Count(),
+                        TotalOrderValue = g.Sum(c => c.Orders.Sum(o => o.Total))
+                    };
 
             foreach (var item in result)
-                Console.WriteLine(item);
+            {
+                Console.WriteLine($"Country: {item.Country}");
+                Console.WriteLine($"Customer Count: {item.Count}");
+                Console.WriteLine($"Total Order Value: {item.TotalOrderValue}");
+            }
             #endregion
         }
     }
