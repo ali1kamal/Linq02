@@ -175,8 +175,15 @@ namespace ConsoleApp1
             #endregion
 
             #region Q20
-            var result = ProductList.Take(3).Select(p => p.ProductName)
-                .Concat(CustomerList.Take(3).Select(c => c.CustomerName));
+            //var result = ProductList.Take(3).Select(p => p.ProductName)
+            //    .Concat(CustomerList.Take(3).Select(c => c.CustomerName));
+
+            //foreach (var item in result)
+            //    Console.WriteLine(item);
+            #endregion
+
+            #region Q21
+            var result = Source.ProductList.Zip(CustomerList,(p, c) => $"{p.ProductName} sold to {c.CustomerName}");
 
             foreach (var item in result)
                 Console.WriteLine(item);
