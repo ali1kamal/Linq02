@@ -7,10 +7,17 @@ namespace ConsoleApp1
         static void Main(string[] args)
         {
             #region Q1
-            var result = ProductList.OrderByDescending(p => p.UnitPrice).Take(3);
+            //var result = ProductList.OrderByDescending(p => p.UnitPrice).Take(3);
+
+            //foreach (var item in result)
+            //    Console.WriteLine($"{item}");
+            #endregion
+
+            #region Q2
+            var result = Source.ProductList.Skip(5).Take(5);
 
             foreach (var item in result)
-                Console.WriteLine($"{item}"); 
+                Console.WriteLine(item);
             #endregion
         }
     }
