@@ -168,7 +168,15 @@ namespace ConsoleApp1
             #endregion
 
             #region Q19
-            var result = Enumerable.Range(1, 30).Where(n => n % 2 == 0);
+            //var result = Enumerable.Range(1, 30).Where(n => n % 2 == 0);
+
+            //foreach (var item in result)
+            //    Console.WriteLine(item);
+            #endregion
+
+            #region Q20
+            var result = ProductList.Take(3).Select(p => p.ProductName)
+                .Concat(CustomerList.Take(3).Select(c => c.CustomerName));
 
             foreach (var item in result)
                 Console.WriteLine(item);
