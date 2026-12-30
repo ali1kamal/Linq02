@@ -155,9 +155,16 @@ namespace ConsoleApp1
             #endregion
 
             #region Q17
-            var result = ProductList.FirstOrDefault(p => p.UnitPrice > 500);
+            //var result = ProductList.FirstOrDefault(p => p.UnitPrice > 500);
 
-            Console.WriteLine(result);
+            //Console.WriteLine(result);
+            #endregion
+
+            #region Q18
+            var result = Enumerable.Range(1, 10).Select(n => 7 * n);
+
+            foreach (var item in result)
+                Console.WriteLine(item);
             #endregion
         }
     }
