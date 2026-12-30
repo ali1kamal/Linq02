@@ -75,22 +75,31 @@ namespace ConsoleApp1
             #endregion
 
             #region Q9
-            var result =
-                    from c in CustomerList
-                    group c by c.Country into g
-                    select new
-                    {
-                        Country = g.Key,
-                        Count = g.Count(),
-                        TotalOrderValue = g.Sum(c => c.Orders.Sum(o => o.Total))
-                    };
+            //var result =
+            //        from c in CustomerList
+            //        group c by c.Country into g
+            //        select new
+            //        {
+            //            Country = g.Key,
+            //            Count = g.Count(),
+            //            TotalOrderValue = g.Sum(c => c.Orders.Sum(o => o.Total))
+            //        };
 
-            foreach (var item in result)
-            {
-                Console.WriteLine($"Country: {item.Country}");
-                Console.WriteLine($"Customer Count: {item.Count}");
-                Console.WriteLine($"Total Order Value: {item.TotalOrderValue}");
-            }
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine($"Country: {item.Country}");
+            //    Console.WriteLine($"Customer Count: {item.Count}");
+            //    Console.WriteLine($"Total Order Value: {item.TotalOrderValue}");
+            //}
+            #endregion
+
+            #region Q10
+            var cheapest = ProductList.Min(p => p.UnitPrice);
+
+            var expensive = ProductList.Max(p => p.UnitPrice);
+
+            Console.WriteLine($"Cheapest: {cheapest}");
+            Console.WriteLine($"Most Expensive: {expensive}");
             #endregion
         }
     }
